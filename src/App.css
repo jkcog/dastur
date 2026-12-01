@@ -321,7 +321,7 @@ main {
 
 .btn-next {
   background: var(--accent);
-  color: var(--primary);
+  color: #fff;
   font-weight: 600;
   margin-top: 14px;
 }
