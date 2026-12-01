@@ -13,6 +13,9 @@ export default function App() {
 
   return (
     <div className="app">
+      <a className="hub-link" href="https://jkcog.github.io/persian-resources/">
+        ← Persian Learning Center
+      </a>
       <header className="app-header">
         <h1>
           Dastur <span className="fa" lang="fa" dir="rtl">دستور</span>
@@ -39,11 +42,6 @@ export default function App() {
           <span>Built with </span>
           <a href="https://github.com/jkcog/persian-core" target="_blank" rel="noopener noreferrer" className="footer-link">
             persian-core
-          </a>
-          <span className="separator">•</span>
-          <span>the complement to </span>
-          <a href="https://github.com/jkcog/harf-bezan" target="_blank" rel="noopener noreferrer" className="footer-link">
-            harf-bezan
           </a>
           <span className="separator">•</span>
           <a href="https://github.com/jkcog/dastur" target="_blank" rel="noopener noreferrer" className="footer-link">
