@@ -136,7 +136,10 @@ main {
 }
 
 .topic-header h2 {
-  font-family: var(--font-serif);
+  /* Not the Fraunces display face used for the app title: it is missing
+     glyphs for a few precomposed macron vowels (ā in "Ezāfe"), which some
+     browsers silently drop rather than fall back for. */
+  font-family: var(--font-body);
   margin: 0;
   color: var(--primary);
 }
