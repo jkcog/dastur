@@ -1,4 +1,4 @@
-import { Fragment, useState } from 'react';
+import { useState } from 'react';
 import './App.css';
 import { getTopic } from './data/topics';
 import { TopicList } from './components/TopicList';
@@ -8,50 +8,51 @@ import { useProgress } from './hooks/useProgress';
 export default function App() {
   const [selectedId, setSelectedId] = useState(null);
   const { progress, record, reset } = useProgress();
-
   const topic = selectedId ? getTopic(selectedId) : null;
 
+  const open = (id) => {
+    setSelectedId(id);
+    window.scrollTo(0, 0);
+  };
+
   return (
-    <Fragment>
-      <div className="topband" />
-      <div className="app">
-        <a className="hub-link" href="https://jkcog.github.io/persian-resources/">
-          ← Persian Learning Center
-        </a>
-        <header className="app-header">
-          <h1>
-            Dastur <span className="fa" lang="fa" dir="rtl">دستور</span>
-          </h1>
-          <p className="app-subtitle">Formal Persian grammar: explained, then drilled.</p>
-        </header>
-
+    <div className={topic ? 'app' : 'app home'}>
+      {topic ? (
+        <>
+          <p className="top">
+            <button type="button" onClick={() => open(null)}>dastur</button> / {topic.title.toLowerCase()}
+          </p>
+          <main>
+            <TopicPage key={topic.id} topic={topic} progress={progress} onResult={record} onReset={reset} />
+          </main>
+        </>
+      ) : (
         <main>
-          {topic ? (
-            <TopicPage
-              topic={topic}
-              progress={progress}
-              onBack={() => setSelectedId(null)}
-              onResult={record}
-              onReset={reset}
-            />
-          ) : (
-            <TopicList progress={progress} onSelect={setSelectedId} />
-          )}
-        </main>
-
-        <footer className="footer">
-          <div className="footer-content">
-            <span>Built with </span>
-            <a href="https://github.com/jkcog/persian-core" target="_blank" rel="noopener noreferrer" className="footer-link">
-              persian-core
-            </a>
-            <span className="separator">•</span>
-            <a href="https://github.com/jkcog/dastur" target="_blank" rel="noopener noreferrer" className="footer-link">
-              View Source
-            </a>
+          <div className="home-top">
+            <div>
+              <h1>Dastur</h1>
+              <p className="lead">
+                Persian is written one way and said another. This is the written one: books, news, signs and letters.
+              </p>
+            </div>
+            <div className="registers">
+              <p className="register">
+                <span><strong>mīravam</strong> written</span>
+                <span className="fa" lang="fa" dir="rtl"><span className="is-prefix">می‌</span>رو<span className="is-ending">م</span></span>
+              </p>
+              <p className="register">
+                <span><strong>mīram</strong> spoken</span>
+                <span className="fa" lang="fa" dir="rtl"><span className="is-prefix">می‌</span>ر<span className="is-ending">م</span></span>
+              </p>
+            </div>
           </div>
-        </footer>
-      </div>
-    </Fragment>
+          <TopicList progress={progress} onSelect={open} />
+        </main>
+      )}
+      <footer>
+        <a href="https://jkcog.github.io/persian-resources/">More free Persian tools</a>
+        <a href="https://github.com/jkcog/dastur">Source code</a>
+      </footer>
+    </div>
   );
 }

@@ -1,50 +1,51 @@
 import { useState } from 'react';
 import { Section } from './Section';
+import { Spoken } from './Spoken';
 import { DrillRunner } from './DrillRunner';
 import { ProgressBadge } from './ProgressBadge';
 import { topicProgress } from '../lib/progress';
 
-export const TopicPage = ({ topic, progress, onBack, onResult, onReset }) => {
+export const TopicPage = ({ topic, progress, onResult, onReset }) => {
   const [tab, setTab] = useState('learn');
   const tp = topicProgress(progress, topic.id);
 
+  const show = (name) => {
+    setTab(name);
+    window.scrollTo(0, 0);
+  };
+
   return (
     <div className="topic-page">
-      <button type="button" className="btn-back" onClick={onBack}>
-        ← All topics
-      </button>
-
-      <header className="topic-header">
-        <h2>
-          {topic.title} <span lang="fa" dir="rtl">{topic.titleFa}</span>
-        </h2>
-        <ProgressBadge progress={tp} />
+      <header className="title">
+        <h1>{topic.title}</h1>
+        <span className="fa" lang="fa" dir="rtl">{topic.titleFa}</span>
       </header>
 
       <div className="tabs">
-        <button type="button" className={`tab${tab === 'learn' ? ' active' : ''}`} onClick={() => setTab('learn')}>
+        <button type="button" aria-pressed={tab === 'learn'} className={`tab${tab === 'learn' ? ' active' : ''}`} onClick={() => show('learn')}>
           Learn
         </button>
-        <button type="button" className={`tab${tab === 'drill' ? ' active' : ''}`} onClick={() => setTab('drill')}>
-          Drill ({topic.drills.length})
+        <button type="button" aria-pressed={tab === 'drill'} className={`tab${tab === 'drill' ? ' active' : ''}`} onClick={() => show('drill')}>
+          Try it ({topic.drills.length})
         </button>
       </div>
-
       {tab === 'learn' ? (
         <div className="topic-learn">
-          {topic.sections.map((section, i) => (
-            <Section key={i} section={section} />
+          <ProgressBadge progress={tp} />
+          {topic.sections.map((section) => (
+            <Section key={section.heading} section={section} />
           ))}
-          <button type="button" className="btn-check" onClick={() => setTab('drill')}>
-            Start drills →
+          <Spoken topicId={topic.id} />
+          <button type="button" className="primary" onClick={() => show('drill')}>
+            Try it
           </button>
         </div>
       ) : (
         <div className="topic-drill">
           <DrillRunner key={topic.id} drills={topic.drills} onResult={(correct) => onResult(topic.id, correct)} />
           {tp.attempted > 0 && (
-            <button type="button" className="btn-reset" onClick={() => onReset(topic.id)}>
-              Reset this topic's progress
+            <button type="button" className="text btn-reset" onClick={() => onReset(topic.id)}>
+              Start this topic’s score again
             </button>
           )}
         </div>

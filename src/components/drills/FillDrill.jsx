@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { isDrillCorrect } from '../../lib/drillCheck';
+import { Feedback } from '../Feedback';
+import { Mixed } from '../Mixed';
 
 export const FillDrill = ({ drill, onAnswered }) => {
   const [value, setValue] = useState('');
@@ -17,27 +19,26 @@ export const FillDrill = ({ drill, onAnswered }) => {
 
   return (
     <form className="drill" onSubmit={check}>
-      <p className="drill-prompt">{drill.prompt}</p>
+      <p className="drill-prompt"><Mixed>{drill.prompt}</Mixed></p>
       <input
         type="text"
         className={`fill-input${checked ? (wasCorrect ? ' correct' : ' wrong') : ''}`}
         value={value}
         onChange={(e) => setValue(e.target.value)}
         disabled={checked}
-        placeholder="Type the romanization…"
+        dir="auto"
+        aria-label="Your answer, in Latin or Persian letters"
+        placeholder="Latin or Persian letters"
         autoComplete="off"
         autoCapitalize="off"
         spellCheck={false}
       />
       {!checked ? (
-        <button type="submit" className="btn-check" disabled={!value.trim()}>
+        <button type="submit" className="primary" disabled={!value.trim()}>
           Check
         </button>
       ) : (
-        <p className={`drill-feedback ${wasCorrect ? 'ok' : 'bad'}`}>
-          {wasCorrect ? 'Correct. ' : `Not quite - accepted: ${drill.accepted[0]}. `}
-          {drill.explanation}
-        </p>
+        <Feedback right={wasCorrect} answer={drill.accepted[0]}>{drill.explanation}</Feedback>
       )}
     </form>
   );

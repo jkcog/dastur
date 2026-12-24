@@ -4,7 +4,7 @@
 // under test for "conjugation-table generation logic".
 //
 // Persian verb morphology in formal registers: the past stem is always the
-// infinitive minus its final -dan/-tan (raftan -> raft, khordan -> khord,
+// infinitive minus its final -an (raftan -> raft, khordan -> khord,
 // āmadan -> āmad); this is regular across virtually every verb and is
 // derived here, not stored. The present stem, by contrast, is genuinely
 // unpredictable from the infinitive and must be memorized per verb, so it
@@ -13,7 +13,7 @@
 export const PERSONS = [
   { id: '1sg', pronounFa: 'من', pronounFin: 'man', label: 'I' },
   { id: '2sg', pronounFa: 'تو', pronounFin: 'to', label: 'you (sg.)' },
-  { id: '3sg', pronounFa: 'او', pronounFin: 'u', label: 'he / she / it' },
+  { id: '3sg', pronounFa: 'او', pronounFin: 'ū', label: 'he / she / it' },
   { id: '1pl', pronounFa: 'ما', pronounFin: 'mā', label: 'we' },
   { id: '2pl', pronounFa: 'شما', pronounFin: 'shomā', label: 'you (pl./formal)' },
   { id: '3pl', pronounFa: 'آنها', pronounFin: 'ānhā', label: 'they' },
@@ -23,13 +23,13 @@ const PERSON_IDS = PERSONS.map((p) => p.id);
 
 // Personal endings, keyed by person id. Present and past share the same
 // six slots but past 3sg takes no ending at all.
-const PRESENT_ENDINGS_FIN = { '1sg': 'am', '2sg': 'i', '3sg': 'ad', '1pl': 'im', '2pl': 'id', '3pl': 'and' };
+const PRESENT_ENDINGS_FIN = { '1sg': 'am', '2sg': 'ī', '3sg': 'ad', '1pl': 'īm', '2pl': 'īd', '3pl': 'and' };
 const PRESENT_ENDINGS_FA = { '1sg': 'م', '2sg': 'ی', '3sg': 'د', '1pl': 'یم', '2pl': 'ید', '3pl': 'ند' };
-const PAST_ENDINGS_FIN = { '1sg': 'am', '2sg': 'i', '3sg': '', '1pl': 'im', '2pl': 'id', '3pl': 'and' };
+const PAST_ENDINGS_FIN = { '1sg': 'am', '2sg': 'ī', '3sg': '', '1pl': 'īm', '2pl': 'īd', '3pl': 'and' };
 const PAST_ENDINGS_FA = { '1sg': 'م', '2sg': 'ی', '3sg': '', '1pl': 'یم', '2pl': 'ید', '3pl': 'ند' };
-const FUTURE_AUX_FIN = { '1sg': 'khāham', '2sg': 'khāhi', '3sg': 'khāhad', '1pl': 'khāhim', '2pl': 'khāhid', '3pl': 'khāhand' };
+const FUTURE_AUX_FIN = { '1sg': 'khāham', '2sg': 'khāhī', '3sg': 'khāhad', '1pl': 'khāhīm', '2pl': 'khāhīd', '3pl': 'khāhand' };
 const FUTURE_AUX_FA = { '1sg': 'خواهم', '2sg': 'خواهی', '3sg': 'خواهد', '1pl': 'خواهیم', '2pl': 'خواهید', '3pl': 'خواهند' };
-const PERFECT_AUX_FIN = { '1sg': 'am', '2sg': 'i', '3sg': 'ast', '1pl': 'im', '2pl': 'id', '3pl': 'and' };
+const PERFECT_AUX_FIN = { '1sg': 'am', '2sg': 'ī', '3sg': 'ast', '1pl': 'īm', '2pl': 'īd', '3pl': 'and' };
 const PERFECT_AUX_FA = { '1sg': 'ام', '2sg': 'ای', '3sg': 'است', '1pl': 'ایم', '2pl': 'اید', '3pl': 'اند' };
 
 const VOWEL_FINAL_FIN = /[āīū]$/;
@@ -65,13 +65,13 @@ const buildRow = (person, fa, fin) => ({
 });
 
 /**
- * Present indicative, formal register: (na)mi- + present stem + ending.
- * `negative: true` gives نمی‌ / nemi- throughout.
+ * Present indicative, formal register: (na)mī- + present stem + ending.
+ * `negative: true` gives نمی‌ / nemī- throughout.
  */
 export const generatePresentTable = (verb, { negative = false } = {}) => {
   const prefixFa = negative ? 'نمی‌' : 'می‌';
-  const prefixFin = negative ? 'nemi' : 'mi';
-  // mi-/nemi- meeting a vowel-initial stem (only āmadan's "ā" here) gets a
+  const prefixFin = negative ? 'nemī' : 'mī';
+  // mī-/nemī- meeting a vowel-initial stem (only āmadan's "ā" here) gets a
   // hyphen in the romanization so the two vowels don't visually run
   // together; the script needs no such help, می‌ already ends the word.
   const hyphen = STARTS_WITH_VOWEL_FIN.test(verb.presentStem.fin) ? '-' : '';
@@ -84,8 +84,8 @@ export const generatePresentTable = (verb, { negative = false } = {}) => {
 };
 
 /**
- * Simple past, formal register: (na-)past stem + ending, no mi- prefix.
- * `negative: true` prefixes a plain na- (not nemi-): نرفتم / naraftam.
+ * Simple past, formal register: (na-)past stem + ending, no mī- prefix.
+ * `negative: true` prefixes a plain na- (not nemī-): نرفتم / naraftam.
  */
 export const generatePastTable = (verb, { negative = false } = {}) => {
   const pastStem = verb.pastStem ?? derivePastStem(verb.infinitive);
@@ -119,18 +119,19 @@ export const generateFutureTable = (verb) => {
 };
 
 /**
- * Present perfect, formal register: past participle (stem + -e) + enclitic
- * "to be": رفته‌ام / rafte-am. The participle never changes; only the
+ * Present perfect, formal register: past participle (stem + -eh) + enclitic
+ * "to be": رفته‌ام / rafteh-am. The participle never changes; only the
  * enclitic conjugates, and 3sg takes "ast" rather than a bare ending.
  */
 export const generatePerfectTable = (verb) => {
   const pastStem = verb.pastStem ?? derivePastStem(verb.infinitive);
   const participleFa = `${pastStem.fa}ه`;
-  const participleFin = `${pastStem.fin}e`;
+  const participleFin = `${pastStem.fin}eh`;
   return PERSON_IDS.map((id) => {
     const person = PERSONS.find((p) => p.id === id);
-    const fa = `${participleFa}‌${PERFECT_AUX_FA[id]}`;
-    const fin = `${participleFin}-${PERFECT_AUX_FIN[id]}`;
+    // "He has gone" is two words, رفته است. The other persons are written as one.
+    const fa = `${participleFa}${id === '3sg' ? ' ' : '\u200c'}${PERFECT_AUX_FA[id]}`;
+    const fin = `${participleFin}${id === '3sg' ? ' ' : '-'}${PERFECT_AUX_FIN[id]}`;
     return buildRow(person, fa, fin);
   });
 };

@@ -3,18 +3,21 @@ import { topicProgress } from '../lib/progress';
 import { ProgressBadge } from './ProgressBadge';
 
 export const TopicList = ({ progress, onSelect }) => (
-  <div className="topic-list">
-    {TOPICS.map((topic, i) => (
-      <button key={topic.id} type="button" className="topic-card" onClick={() => onSelect(topic.id)}>
-        <span className="topic-card-number">{i + 1}</span>
-        <span className="topic-card-body">
-          <span className="topic-card-title">
-            {topic.title} <span lang="fa" dir="rtl" className="topic-card-titlefa">{topic.titleFa}</span>
+  <section className="topics">
+    <h2>Ten topics</h2>
+    <p className="quiet">Each one explains a rule, shows how people say it, then lets you try it.</p>
+    <br />
+    <div className="topic-list">
+      {TOPICS.map((topic, i) => (
+        <button key={topic.id} type="button" className="topic" onClick={() => onSelect(topic.id)}>
+          <span className="num">{i + 1}</span>
+          <span className="about">
+            <strong>{topic.title}</strong>
+            <span>{topic.summary}</span>
           </span>
-          <span className="topic-card-summary">{topic.summary}</span>
-        </span>
-        <ProgressBadge progress={topicProgress(progress, topic.id)} />
-      </button>
-    ))}
-  </div>
+          <ProgressBadge progress={topicProgress(progress, topic.id)} />
+        </button>
+      ))}
+    </div>
+  </section>
 );

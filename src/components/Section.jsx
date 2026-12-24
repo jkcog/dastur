@@ -1,10 +1,11 @@
 import { Example } from './Example';
+import { Mixed } from './Mixed';
 
 export const Section = ({ section }) => (
   <section className="lesson-section">
     <h3>{section.heading}</h3>
     {section.paragraphs.map((p, i) => (
-      <p key={i} className="lesson-paragraph" dangerouslySetInnerHTML={{ __html: toInlineFa(p) }} />
+      <p key={i}><Mixed>{p}</Mixed></p>
     ))}
     {section.examples?.length > 0 && (
       <div className="example-list">
@@ -15,9 +16,3 @@ export const Section = ({ section }) => (
     )}
   </section>
 );
-
-// Prose paragraphs embed short Persian spans inline (آیا, کتاب خوب...) as
-// plain UTF-8 text; this just wraps the whole paragraph with dir=auto via a
-// span so RTL runs inside an LTR paragraph still shape correctly, without
-// needing a separate rich-text format for the lesson copy.
-const toInlineFa = (text) => text.replace(/[؀-ۿ][؀-ۿ\s‌،؟]*[؀-ۿ]/g, (m) => `<span lang="fa" dir="rtl">${m}</span>`);

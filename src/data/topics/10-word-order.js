@@ -1,19 +1,19 @@
 export default {
   id: 'word-order',
   order: 10,
-  title: 'Word Order & Relative Clauses',
+  title: 'Word order and joining clauses',
   titleFa: 'ترتیب کلمات و جملات موصولی',
-  summary: 'Basic SOV order, and how ke (که) introduces a relative clause onto a noun.',
+  summary: 'The verb waits until the end, and keh hangs one clause on another.',
   sections: [
     {
       heading: 'Basic order: Subject – Object – Verb',
       paragraphs: [
         'Formal Persian is an SOV language: the verb comes last. Where English says "I saw Ali" (S-V-O), Persian says the equivalent of "I Ali saw" (S-O-V): من علی را دیدم.',
-        'را (rā) marks a definite direct object (roughly, an object already known from context). An indefinite object usually takes no marker at all: من کتاب می‌خوانم ("I read a/the book", unmarked) vs من کتاب را خواندم ("I read the [specific] book", را-marked).',
+        'را (rā) marks a definite direct object (roughly, an object already known from context). An object that is not specific takes no marker: من کتاب می‌خوانم (man ketāb mīkhānam) is "I read books" or "I\'m reading", while من کتاب را خواندم (man ketāb rā khāndam) is "I read the book".',
       ],
       examples: [
-        { fa: 'من علی را دیدم.', fin: 'man ali rā didam.', en: 'I saw Ali.' },
-        { fa: 'او نامه‌ای نوشت.', fin: 'u nāme-i nevesht.', en: 'He/she wrote a letter.' },
+        { fa: 'من علی را دیدم.', fin: 'man alī rā dīdam.', en: 'I saw Ali.' },
+        { fa: 'او نامه‌ای نوشت.', fin: 'ū nāmeh-ī nevesht.', en: 'He/she wrote a letter.' },
       ],
     },
     {
@@ -21,17 +21,17 @@ export default {
       paragraphs: [
         'Within that S-O-V frame, Persian word order is otherwise fairly flexible for emphasis - subject and object can shift for focus - but the verb itself virtually always stays at the end of the clause in formal writing.',
       ],
-      examples: [{ fa: 'دیروز علی را در دانشگاه دیدم.', fin: 'diruz ali rā dar dāneshgāh didam.', en: 'Yesterday I saw Ali at the university.' }],
+      examples: [{ fa: 'دیروز علی را در دانشگاه دیدم.', fin: 'dīrūz alī rā dar dāneshgāh dīdam.', en: 'Yesterday I saw Ali at the university.' }],
     },
     {
       heading: 'Relative clauses with که',
       paragraphs: [
-        'که (ke) introduces a relative clause the same way English "that/which/who" does, attached right after the noun it describes: کتابی که خریدم ("the book that I bought"). که itself never changes form for gender, number or case - it is invariant no matter what it refers to.',
+        'که (keh) introduces a relative clause the same way English "that/which/who" does, attached right after the noun it describes: کتابی که خریدم ("the book that I bought"). که itself never changes form for gender, number or case - it is invariant no matter what it refers to.',
         'که also does double duty as a general subordinating conjunction ("that"), e.g. after verbs of saying or thinking: او گفت که می‌آید ("He/she said that he/she is coming").',
       ],
       examples: [
-        { fa: 'کتابی که خریدم خوب بود.', fin: 'ketābi ke kharidam khūb bud.', en: 'The book that I bought was good.' },
-        { fa: 'مردی که آنجا ایستاده است برادر من است.', fin: 'mardi ke ānjā istāde ast barādar-e man ast.', en: 'The man who is standing there is my brother.' },
+        { fa: 'کتابی که خریدم خوب بود.', fin: 'ketābī keh kharīdam khūb būd.', en: 'The book that I bought was good.' },
+        { fa: 'مردی که آنجا ایستاده است برادر من است.', fin: 'mardī keh ānjā īstādeh ast barādar-e man ast.', en: 'The man who is standing there is my brother.' },
       ],
     },
   ],
@@ -58,14 +58,14 @@ export default {
       prompt: 'Which word introduces a relative clause ("...that I bought")?',
       choices: ['را', 'که', 'آیا', 'از'],
       correctIndex: 1,
-      explanation: 'که (ke) attaches right after the noun it describes and never changes form.',
+      explanation: 'که (keh) attaches right after the noun it describes and never changes form.',
     },
     {
       id: 'wordorder-fill-relative',
       type: 'fill',
       prompt: 'Translate "the book that I bought" (کتاب + -ی + که + خریدم).',
-      accepted: ['ketābi ke kharidam'],
-      explanation: 'کتابی که خریدم: the indefinite -ی introduces "a book [such that]", then که attaches the clause.',
+      accepted: ['ketābī keh kharīdam', 'کتابی که خریدم'],
+      explanation: 'کتابی که خریدم: the -ی (-ī) here does not mean "a". It points forward: "the book, the one that...". Then که attaches the clause.',
     },
     {
       id: 'wordorder-mcq-saythat',

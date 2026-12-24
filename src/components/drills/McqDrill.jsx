@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { isDrillCorrect } from '../../lib/drillCheck';
+import { Feedback } from '../Feedback';
+import { Mixed } from '../Mixed';
 
 export const McqDrill = ({ drill, onAnswered }) => {
   const [selected, setSelected] = useState(null);
@@ -18,7 +20,7 @@ export const McqDrill = ({ drill, onAnswered }) => {
 
   return (
     <div className="drill">
-      <p className="drill-prompt">{drill.prompt}</p>
+      <p className="drill-prompt"><Mixed>{drill.prompt}</Mixed></p>
       <div className="mcq-choices">
         {drill.choices.map((choice, i) => {
           const isCorrect = checked && i === drill.correctIndex;
@@ -27,26 +29,21 @@ export const McqDrill = ({ drill, onAnswered }) => {
             <button
               key={i}
               type="button"
-              className={`mcq-choice${selected === i ? ' selected' : ''}${isCorrect ? ' correct' : ''}${isWrongPick ? ' wrong' : ''}`}
+              className={`mcq-choice${/[آ-ی]/.test(choice) ? ' has-fa' : ''}${selected === i ? ' selected' : ''}${isCorrect ? ' correct' : ''}${isWrongPick ? ' wrong' : ''}`}
               onClick={() => choose(i)}
               disabled={checked}
             >
-              <span lang="fa" dir="rtl">
-                {choice}
-              </span>
+              <Mixed>{choice}</Mixed>
             </button>
           );
         })}
       </div>
       {!checked ? (
-        <button type="button" className="btn-check" onClick={check} disabled={selected === null}>
+        <button type="button" className="primary" onClick={check} disabled={selected === null}>
           Check
         </button>
       ) : (
-        <p className={`drill-feedback ${isDrillCorrect(drill, selected) ? 'ok' : 'bad'}`}>
-          {isDrillCorrect(drill, selected) ? 'Correct. ' : 'Not quite. '}
-          {drill.explanation}
-        </p>
+        <Feedback right={isDrillCorrect(drill, selected)}>{drill.explanation}</Feedback>
       )}
     </div>
   );

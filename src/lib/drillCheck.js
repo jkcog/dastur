@@ -3,27 +3,30 @@
 // item and a learner's answer and return whether it was right, independent
 // of any UI.
 
-// Romanization answers are typed without macrons on an ordinary keyboard, so
-// comparisons are done on a normalized form: lowercased, macrons folded to
-// their plain vowel, ZWNJ/whitespace collapsed, punctuation ignored.
-const FOLD_MACRON = { ā: 'a', ī: 'i', ū: 'u' };
-
+// Answers are typed on an ordinary keyboard, so both sides are folded to the
+// same plain form: no macrons, oo and ee for ū and ī, final -eh or -e, and no
+// spaces, hyphens or joiners. Persian script works too.
 export const normalizeAnswer = (s) =>
   String(s ?? '')
-    .trim()
+    .normalize('NFC')
     .toLowerCase()
-    .replace(/[āīū]/g, (ch) => FOLD_MACRON[ch])
-    .replace(/[‌\s]+/g, ' ')
-    .replace(/[؟?.،,!]/g, '')
-    .trim();
+    .replace(/ā/g, 'a')
+    .replace(/ī|ee/g, 'i')
+    .replace(/ū|oo/g, 'u')
+    .replace(/q/g, 'gh')
+    .replace(/eh(?![a-z])/g, 'e')
+    .replace(/ي/g, 'ی')
+    .replace(/ك/g, 'ک')
+    .replace(/[\u200c\s\-'’؟?.،,!]/g, '')
+    .replace(/iya/g, 'ia');
 
 /** 'mcq': item.correctIndex is the index into item.choices. */
 const checkMcq = (item, answer) => Number(answer) === item.correctIndex;
 
 /**
  * 'fill': a fill-in-the-blank or short free-text answer. item.accepted is
- * an array of acceptable strings (any script/romanization variant the
- * author wants to allow); matches after normalizeAnswer on both sides.
+ * an array of acceptable strings, in Latin letters or Persian. Matches after
+ * normalizeAnswer on both sides.
  */
 const checkFill = (item, answer) => {
   const normalized = normalizeAnswer(answer);
@@ -47,7 +50,7 @@ const checkTable = (item, answer) => {
       ? (item.accepted[row.person] ?? [row.answer]).some(
           (candidate) => normalizeAnswer(candidate) === normalizeAnswer(got),
         )
-      : normalizeAnswer(got) === normalizeAnswer(row.answer);
+      : [row.answer, row.fa].some((right) => right && normalizeAnswer(right) === normalizeAnswer(got));
     results[row.person] = ok;
     if (!ok) allCorrect = false;
   }

@@ -20,6 +20,7 @@ export const pluralize = (noun) => ({
 // Which linking form the ezāfe takes depends only on the final letter of
 // the word it attaches to.
 const ENDS_IN_HE = /ه$/; // silent -e/-eh: خانه
+const ENDS_IN_YE = /ی$/; // long ī: صندلی
 const ENDS_IN_VOWEL_LETTER = /[آاو]$/; // written long ā/ū: پا, دانشجو
 
 /**
@@ -32,6 +33,7 @@ const ENDS_IN_VOWEL_LETTER = /[آاو]$/; // written long ā/ū: پا, دانش�
 export const ezafeSuffix = (word) => {
   if (ENDS_IN_HE.test(word.fa)) return { fa: 'ٔ', fin: '-ye' };
   if (ENDS_IN_VOWEL_LETTER.test(word.fa)) return { fa: 'ی', fin: '-ye' };
+  if (ENDS_IN_YE.test(word.fa) && /ī$/.test(word.fin)) return { fa: '', fin: '-ye' };
   return { fa: '', fin: '-e' };
 };
 
@@ -53,15 +55,18 @@ const POSSESSIVE_FIN = { '1sg': 'am', '2sg': 'at', '3sg': 'ash', '1pl': 'emān',
  * noun. The attachment follows the same final-letter rule as the ezāfe:
  * a consonant-final noun takes it directly (ketāb+am -> ketābam); a
  * ه-final noun takes it after a ZWNJ, since ه already supplies the vowel
- * (khāne+am -> khāne-am, خانه‌ام); a noun ending in the vowel letter ا/و
+ * (khāneh+am -> khāneh-am, خانه‌ام); a noun ending in the vowel letter ا/و
  * needs an actual glide ی/y before the enclitic, or the two vowels would
  * collide (pā+am -> pāyam, پایم).
  */
 export const possessiveForm = (noun, personId) => {
   const sufFa = POSSESSIVE_FA[personId];
   const sufFin = POSSESSIVE_FIN[personId];
-  // After a silent-ه word, the enclitic's own short a needs a written
-  // carrier - formal spelling is خانه‌ام (with ا), not خانه‌م.
+  // After a silent ه, my/your/his need a written ا for their vowel (خانه‌ام).
+  // Our/your/their drop theirs, so nothing is added (خانه‌مان, khāneh-mān).
+  if (ENDS_IN_HE.test(noun.fa) && personId.endsWith('pl')) {
+    return { fa: `${noun.fa}\u200c${sufFa}`, fin: `${noun.fin}-${sufFin.slice(1)}` };
+  }
   if (ENDS_IN_HE.test(noun.fa)) return { fa: `${noun.fa}‌ا${sufFa}`, fin: `${noun.fin}-${sufFin}` };
   if (ENDS_IN_VOWEL_LETTER.test(noun.fa)) return { fa: `${noun.fa}ی${sufFa}`, fin: `${noun.fin}y${sufFin}` };
   return { fa: `${noun.fa}${sufFa}`, fin: `${noun.fin}${sufFin}` };
@@ -70,21 +75,21 @@ export const possessiveForm = (noun, personId) => {
 // A handful of very common adjectives have a suppletive (wholly irregular)
 // comparative/superlative rather than the regular -tar/-tarin suffix.
 const IRREGULAR_COMPARATIVES = {
-  khūb: { tar: { fa: 'بهتر', fin: 'behtar' }, tarin: { fa: 'بهترین', fin: 'behtarin' } }, // good
-  bad: { tar: { fa: 'بدتر', fin: 'badtar' }, tarin: { fa: 'بدترین', fin: 'badtarin' } }, // bad (regular shape, listed for completeness)
-  kam: { tar: { fa: 'کمتر', fin: 'kamtar' }, tarin: { fa: 'کمترین', fin: 'kamtarin' } }, // little
+  khūb: { tar: { fa: 'بهتر', fin: 'behtar' }, tarin: { fa: 'بهترین', fin: 'behtarīn' } }, // good
+  bad: { tar: { fa: 'بدتر', fin: 'badtar' }, tarin: { fa: 'بدترین', fin: 'badtarīn' } }, // bad (regular shape, listed for completeness)
+  kam: { tar: { fa: 'کمتر', fin: 'kamtar' }, tarin: { fa: 'کمترین', fin: 'kamtarīn' } }, // little
 };
 
 /**
  * Comparative (-tar) or superlative (-tarin) of an adjective. `degree` is
- * 'tar' or 'tarin'. Regular adjectives attach the suffix directly (no
- * ZWNJ: this suffix fuses with the stem, unlike ها); a few common
+ * 'tar' or 'tarin'. Regular adjectives take the suffix after a ZWNJ,
+ * which is the spelling the Persian Academy recommends (بزرگ‌تر); a few common
  * adjectives are suppletive and come from IRREGULAR_COMPARATIVES instead.
  */
 export const comparativeForm = (adjective, degree) => {
   const irregular = IRREGULAR_COMPARATIVES[adjective.fin];
   if (irregular) return irregular[degree];
   const suffixFa = degree === 'tarin' ? 'ترین' : 'تر';
-  const suffixFin = degree === 'tarin' ? '-tarin' : '-tar';
-  return { fa: `${adjective.fa}${suffixFa}`, fin: `${adjective.fin}${suffixFin}` };
+  const suffixFin = degree === 'tarin' ? '-tarīn' : '-tar';
+  return { fa: `${adjective.fa}\u200c${suffixFa}`, fin: `${adjective.fin}${suffixFin}` };
 };
