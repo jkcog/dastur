@@ -19,9 +19,9 @@ export default function App() {
     <div className={topic ? 'app' : 'app home'}>
       {topic ? (
         <>
-          <p className="top">
+          <nav className="top" aria-label="Where you are">
             <button type="button" onClick={() => open(null)}>dastur</button> / {topic.title.toLowerCase()}
-          </p>
+          </nav>
           <main>
             <TopicPage key={topic.id} topic={topic} progress={progress} onResult={record} onReset={reset} />
           </main>

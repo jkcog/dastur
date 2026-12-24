@@ -3,7 +3,7 @@ import { Mixed } from './Mixed';
 
 export const Section = ({ section }) => (
   <section className="lesson-section">
-    <h3>{section.heading}</h3>
+    <h2 className="small">{section.heading}</h2>
     {section.paragraphs.map((p, i) => (
       <p key={i}><Mixed>{p}</Mixed></p>
     ))}
