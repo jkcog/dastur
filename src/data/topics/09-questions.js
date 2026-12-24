@@ -62,7 +62,7 @@ export default {
     {
       id: 'questions-fill-order',
       type: 'fill',
-      prompt: 'Translate "What are you reading?" (چه/che fills the object slot).',
+      prompt: 'Translate "What are you reading?" (چه, cheh, fills the object slot).',
       accepted: ['cheh mīkhānīd', 'cheh mīkhānī', 'چه می‌خوانید', 'چه می‌خوانی', 'chī mīkhānīd', 'chī mīkhānī'],
       explanation: 'چه sits exactly where the object would go, with the rest of the sentence in normal order: چه می‌خوانید؟',
     },

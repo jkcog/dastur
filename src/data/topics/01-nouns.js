@@ -43,7 +43,7 @@ export default {
       examples: [
         { fa: 'کتاب → کتب', fin: 'ketāb → kotob', en: 'book(s) [also: ketāb-hā]' },
         { fa: 'خبر → اخبار', fin: 'khabar → akhbār', en: 'news item(s) [akhbār is also the normal word for "the news"]' },
-        { fa: 'استاد → اساتید', fin: 'ostād → asātid', en: 'professor(s) [also: ostād-hā]' },
+        { fa: 'استاد → اساتید', fin: 'ostād → asātīd', en: 'professor(s) [also: ostād-hā]' },
       ],
     },
   ],
@@ -84,7 +84,7 @@ export default {
       prompt: 'What is the broken plural of استاد (ostād, "professor")?',
       choices: ['استادها', 'اساتید', 'استادم', 'استادی'],
       correctIndex: 1,
-      explanation: 'استاد → اساتید (asātid) is the inherited Arabic plural, still common in formal register alongside استادها.',
+      explanation: 'استاد → اساتید (asātīd) is the inherited Arabic plural, still common in formal register alongside استادها.',
     },
     {
       id: 'nouns-fill-definite',
