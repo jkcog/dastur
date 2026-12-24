@@ -12,17 +12,18 @@ afterEach(() => {
 });
 
 describe('App', () => {
-  it('lists all ten topics as not started', () => {
+  it('lists all ten topics, with no scores yet', () => {
     render(<App />);
-    expect(screen.getByText('Nouns & Plurals')).toBeInTheDocument();
-    expect(screen.getByText('Word Order & Relative Clauses')).toBeInTheDocument();
-    expect(screen.getAllByText('Not started')).toHaveLength(10);
+    expect(screen.getByText('Nouns and plurals')).toBeInTheDocument();
+    expect(screen.getByText('Word order and joining clauses')).toBeInTheDocument();
+    expect(document.querySelectorAll('.topic')).toHaveLength(10);
+    expect(document.querySelectorAll('.score')).toHaveLength(0);
   });
 
   it('opens a topic, answers a drill, and persists the result under dastur_progress', () => {
     const { container } = render(<App />);
-    fireEvent.click(screen.getByText('Nouns & Plurals'));
-    fireEvent.click(screen.getByText(/Drill \(\d+\)/));
+    fireEvent.click(screen.getByText('Nouns and plurals'));
+    fireEvent.click(screen.getByText(/Try it \(\d+\)/));
 
     // Answer the first drill, whatever it is, right or wrong doesn't matter
     // here - only that an attempt gets persisted.

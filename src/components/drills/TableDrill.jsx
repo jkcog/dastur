@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { checkDrill } from '../../lib/drillCheck';
+import { Mixed } from '../Mixed';
 
 export const TableDrill = ({ drill, onAnswered }) => {
   const [answers, setAnswers] = useState({});
@@ -24,7 +25,7 @@ export const TableDrill = ({ drill, onAnswered }) => {
 
   return (
     <form className="drill" onSubmit={check}>
-      <p className="drill-prompt">{drill.prompt}</p>
+      <p className="drill-prompt"><Mixed>{drill.prompt}</Mixed></p>
       <table className="table-drill">
         <tbody>
           {drill.rows.map((row) => {
@@ -40,6 +41,8 @@ export const TableDrill = ({ drill, onAnswered }) => {
                     value={answers[row.person] ?? ''}
                     onChange={(e) => update(row.person, e.target.value)}
                     disabled={checked}
+                    dir="auto"
+                    aria-label={row.label}
                     autoComplete="off"
                     autoCapitalize="off"
                     spellCheck={false}
@@ -52,12 +55,15 @@ export const TableDrill = ({ drill, onAnswered }) => {
         </tbody>
       </table>
       {!checked ? (
-        <button type="submit" className="btn-check" disabled={!allFilled}>
+        <button type="submit" className="primary" disabled={!allFilled}>
           Check all
         </button>
       ) : (
-        <p className={`drill-feedback ${Object.values(results).every(Boolean) ? 'ok' : 'bad'}`}>
-          {Object.values(results).filter(Boolean).length} / {drill.rows.length} correct. {drill.explanation}
+        <p className="drill-feedback" role="status">
+          <b className={Object.values(results).every(Boolean) ? 'ok' : 'bad'}>
+            {Object.values(results).filter(Boolean).length} of {drill.rows.length} right.
+          </b>{' '}
+          <Mixed>{drill.explanation}</Mixed>
         </p>
       )}
     </form>

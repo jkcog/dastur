@@ -3,8 +3,13 @@ import { checkDrill, isDrillCorrect, normalizeAnswer } from './drillCheck';
 
 describe('normalizeAnswer', () => {
   it('folds macrons, lowercases, and strips punctuation', () => {
-    expect(normalizeAnswer('Ketāb-hā')).toBe('ketab-ha');
+    expect(normalizeAnswer('Ketāb-hā')).toBe('ketabha');
     expect(normalizeAnswer('  mīravam?  ')).toBe('miravam');
+  });
+
+  it('treats the usual ways of typing the same word as the same', () => {
+    const same = [['khāneh-hā', 'khaneha'], ['khāneh-hā', 'khane ha'], ['mīravīm', 'miraveem'], ['khūb', 'khoob'], ['mī-āyad', 'miyayad'], ['ghadīmī', 'qadimi'], ['کتاب\u200cها', 'کتابها'], ["sarī'-tarīn", 'saritarin']];
+    for (const [ours, typed] of same) expect(normalizeAnswer(typed)).toBe(normalizeAnswer(ours));
   });
 });
 

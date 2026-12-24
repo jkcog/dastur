@@ -16,18 +16,19 @@ export const DrillRunner = ({ drills, onResult }) => {
     return (
       <div className="drill-session-done">
         <p>
-          Session complete: {sessionScore.correct} / {sessionScore.attempted} correct.
+          {sessionScore.correct} of {sessionScore.attempted} right.
         </p>
         <button
           type="button"
-          className="btn-secondary"
+          className="primary"
           onClick={() => {
+            setAnswered(false);
             setIndex(0);
             setDone(false);
             setSessionScore({ attempted: 0, correct: 0 });
           }}
         >
-          Drill again
+          Go again
         </button>
       </div>
     );
@@ -51,14 +52,14 @@ export const DrillRunner = ({ drills, onResult }) => {
   return (
     <div className="drill-runner">
       <p className="drill-progress">
-        Drill {index + 1} / {drills.length}
+        {index + 1} of {drills.length}
       </p>
       {/* key forces a fresh drill component (and its own internal
           checked/selected state) each time the question changes */}
       <Component key={drill.id} drill={drill} onAnswered={handleAnswered} />
       {answered && (
-        <button type="button" className="btn-next" onClick={advance}>
-          {index + 1 >= drills.length ? 'Finish' : 'Next'} →
+        <button type="button" className="primary" onClick={advance}>
+          {index + 1 >= drills.length ? 'Finish' : 'Next'}
         </button>
       )}
     </div>

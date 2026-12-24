@@ -23,7 +23,7 @@ describe('McqDrill', () => {
 
     fireEvent.click(screen.getByText('Check'));
     expect(onAnswered).toHaveBeenCalledWith(true);
-    expect(screen.getByText(/Correct\./)).toBeInTheDocument();
+    expect(screen.getByText(/Right\./)).toBeInTheDocument();
   });
 
   it('reports false and shows the explanation for a wrong choice', () => {
@@ -35,7 +35,7 @@ describe('McqDrill', () => {
 
     expect(onAnswered).toHaveBeenCalledWith(false);
     expect(screen.getByText(/Not quite\./)).toBeInTheDocument();
-    expect(screen.getByText(/Add -hā\./)).toBeInTheDocument();
+    expect(screen.getByText(/Add -\u2060?hā\./)).toBeInTheDocument();
   });
 
   it('locks in the answer after checking (choices become disabled)', () => {

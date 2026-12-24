@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { isDrillCorrect } from '../../lib/drillCheck';
+import { lookup } from 'persian-core';
+import { SPOKEN } from '../spoken';
 import { TOPICS } from './index';
 
 describe('topic data', () => {
@@ -57,5 +59,28 @@ describe('topic data', () => {
         expect(drill.explanation?.length).toBeGreaterThan(0);
       }
     }
+  });
+
+  it('every topic shows how people say it', () => {
+    expect(Object.keys(SPOKEN)).toEqual(TOPICS.map((t) => t.id));
+  });
+
+  it('spells every word the way persian-core does, when persian-core has it', () => {
+    const pairs = [
+      ...TOPICS.flatMap((t) => t.sections.flatMap((s) => s.examples ?? [])).map((e) => [e.fa, e.fin]),
+      ...Object.values(SPOKEN).flatMap((s) => s.rows).flatMap(([, a, b, c, d]) => [[a, b], [c, d]]),
+    ];
+    const wrong = [];
+    for (const [fa, fin] of pairs) {
+      const words = fa.replace(/[؟?.،]/g, '').split(' ');
+      const read = fin.replace(/[؟?.,]/g, '').split(' ');
+      expect(read, fa).toHaveLength(words.length);
+      words.forEach((word, i) => {
+        const known = lookup(word).map((e) => e.canonical);
+        const plain = read[i].replace(/-y?e$/, '');
+        if (known.length && !known.includes(plain)) wrong.push(`${word} ${read[i]} (${known})`);
+      });
+    }
+    expect(wrong).toEqual([]);
   });
 });

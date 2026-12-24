@@ -10,9 +10,9 @@ const neveshtanPerfect = generatePerfectTable(neveshtan);
 export default {
   id: 'future-perfect',
   order: 6,
-  title: 'Future & Perfect Tenses',
+  title: 'Future and perfect',
   titleFa: 'زمان آینده و ماضی نقلی',
-  summary: 'The formal future with خواهد + past stem, and the present perfect with the past participle + the enclitic "to be".',
+  summary: '“I will go” and “I have gone”, as they look in print.',
   sections: [
     {
       heading: 'Simple future: خواهد + bare past stem',
@@ -28,8 +28,8 @@ export default {
     {
       heading: 'Present perfect: participle + enclitic "to be"',
       paragraphs: [
-        'The present perfect (ماضی نقلی) reports a past event as still relevant now - "I have gone", not just "I went". It is built from the past participle (past stem + ه, -e) plus the enclitic forms of "to be": -am, -i, -ast, -im, -id, -and.',
-        'Note that 3sg uses است (ast) in full, not a short enclitic - رفته است / رفته‌است (rafte ast) "he/she has gone" - while every other person attaches its enclitic directly to the participle.',
+        'The present perfect (ماضی نقلی) reports a past event as still relevant now - "I have gone", not just "I went". It is built from the past participle (past stem + ه, -eh) plus the enclitic forms of "to be": -am, -ī, ast, -īm, -īd, -and.',
+        'Note that 3sg uses است (ast) in full, not a short enclitic - رفته است (rafteh ast) "he/she has gone" - while every other person attaches its enclitic directly to the participle.',
       ],
       examples: [
         { fa: raftanPerfect[0].fa, fin: raftanPerfect[0].fin, en: 'I have gone' },
@@ -43,7 +43,7 @@ export default {
       id: 'future-fill-raftan-1sg',
       type: 'fill',
       prompt: 'Say "I will go" (آینده of رفتن).',
-      accepted: [raftanFuture[0].fin],
+      accepted: [raftanFuture[0].fin, raftanFuture[0].fa],
       explanation: `خواهم (khāham) + bare past stem رفت (raft), unchanged: ${raftanFuture[0].fa} (${raftanFuture[0].fin}).`,
     },
     {
@@ -58,8 +58,8 @@ export default {
       id: 'perfect-fill-raftan-1pl',
       type: 'fill',
       prompt: 'Say "we have gone" (ماضی نقلی of رفتن).',
-      accepted: [raftanPerfect[3].fin],
-      explanation: `Participle رفته (rafte) + enclitic -im: ${raftanPerfect[3].fa} (${raftanPerfect[3].fin}).`,
+      accepted: [raftanPerfect[3].fin, raftanPerfect[3].fa],
+      explanation: `Participle رفته (rafteh) + enclitic -īm: ${raftanPerfect[3].fa} (${raftanPerfect[3].fin}).`,
     },
     {
       id: 'perfect-mcq-3sg',
@@ -67,7 +67,7 @@ export default {
       prompt: 'How does the present perfect mark 3rd person singular?',
       choices: ['-ad, like the present', 'an enclitic -ash', 'است (ast), spelled out', 'no marking at all'],
       correctIndex: 2,
-      explanation: 'Every other person attaches a short enclitic (-am, -i, -im, -id, -and); 3sg alone uses است (ast) rather than a short enclitic.',
+      explanation: 'Every other person attaches a short enclitic (-am, -ī, -īm, -īd, -and); 3sg alone uses است (ast) rather than a short enclitic.',
     },
     {
       id: 'future-perfect-table',
@@ -76,7 +76,7 @@ export default {
       rows: PERSONS.map((p, i) => ({
         person: p.id,
         label: `${p.pronounFin} (${p.label})`,
-        answer: generateFutureTable(neveshtan)[i].fin,
+        answer: generateFutureTable(neveshtan)[i].fin, fa: generateFutureTable(neveshtan)[i].fa,
       })),
       explanation: 'خواه- conjugated for person, followed by the bare past stem نوشت (nevesht).',
     },

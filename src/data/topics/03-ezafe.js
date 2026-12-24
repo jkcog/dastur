@@ -2,18 +2,18 @@ import { ezafeLink } from '../../lib/grammar';
 
 const ketab = { fa: 'کتاب', fin: 'ketāb' };
 const khūb = { fa: 'خوب', fin: 'khūb' };
-const khane = { fa: 'خانه', fin: 'khāne' };
+const khane = { fa: 'خانه', fin: 'khāneh' };
 const bozorg = { fa: 'بزرگ', fin: 'bozorg' };
 const pa = { fa: 'پا', fin: 'pā' };
 const dar = { fa: 'در', fin: 'dar' };
-const ali = { fa: 'علی', fin: 'ali' };
+const ali = { fa: 'علی', fin: 'alī' };
 
 export default {
   id: 'ezafe',
   order: 3,
-  title: 'The Ezāfe Construction',
+  title: 'The ezāfe',
   titleFa: 'اضافه',
-  summary: 'The single unwritten -e/-ye that links a noun to a following adjective, noun or possessor - the backbone of the Persian noun phrase.',
+  summary: 'The small -e that joins two words, and is almost never written.',
   sections: [
     {
       heading: 'What it links',
@@ -23,7 +23,7 @@ export default {
       ],
       examples: [
         { fa: 'کتاب خوب', fin: ezafeLink(ketab, khūb).fin, en: 'the good book (lit. "book-e good")' },
-        { fa: 'در خانه', fin: ezafeLink(dar, khane).fin, en: "the house's door / the door of the house" },
+        { fa: 'در خانه', fin: ezafeLink(dar, khane).fin, en: 'the door of the house (written the same as "in the house", dar khāneh)' },
         { fa: 'کتاب علی', fin: ezafeLink(ketab, ali).fin, en: "Ali's book" },
       ],
     },
@@ -33,11 +33,12 @@ export default {
         'The ezāfe itself decides its own shape from the final letter of the first word, and this is exactly the same rule the possessive enclitic in the previous topic follows:',
         '• After a consonant: a bare, unwritten -e. Nothing is added to the script at all: کتاب خوب looks identical whether you read the ezāfe into it or not.',
         '• After silent ه: a written combining hamze sits over the ه, and the result is pronounced -ye: خانه + بزرگ → خانهٔ بزرگ ("the big house").',
-        '• After ا or و: an actual ی is written and pronounced: پا + او... more usefully, دانشجوی خوب ("the good student") inserts that ی because دانشجو ends in و.',
+        '• After ا or و: a real ی is written and pronounced: دانشجوی خوب (dāneshjū-ye khūb, "the good student").',
+        '• After ی: nothing is added to the script, but you still say -ye: صندلی خوب (sandalī-ye khūb, "the good chair").',
       ],
       examples: [
         { fa: 'خانهٔ بزرگ', fin: ezafeLink(khane, bozorg).fin, en: 'the big house' },
-        { fa: 'پای او', fin: ezafeLink(pa, { fa: 'او', fin: 'u' }).fin, en: 'his/her foot' },
+        { fa: 'پای او', fin: ezafeLink(pa, { fa: 'او', fin: 'ū' }).fin, en: 'his/her foot' },
       ],
     },
     {
@@ -45,7 +46,7 @@ export default {
       paragraphs: [
         'Ezāfe chains freely: each extra noun or adjective just adds another -e/-ye in sequence, still head-first, still right to left in meaning: "the door of the big house" is literally "door-e house-e big".',
       ],
-      examples: [{ fa: 'در خانهٔ بزرگ', fin: 'dar-e khāne-ye bozorg', en: 'the door of the big house' }],
+      examples: [{ fa: 'در خانهٔ بزرگ', fin: 'dar-e khāneh-ye bozorg', en: 'the door of the big house' }],
     },
   ],
   drills: [
@@ -53,21 +54,21 @@ export default {
       id: 'ezafe-fill-ketab-khūb',
       type: 'fill',
       prompt: 'Link کتاب (ketāb) and خوب (khūb, "good") with the ezāfe: "the good book".',
-      accepted: [ezafeLink(ketab, khūb).fin],
+      accepted: [ezafeLink(ketab, khūb).fin, ezafeLink(ketab, khūb).fa],
       explanation: `After a consonant the ezāfe is a bare, unwritten -e: ${ezafeLink(ketab, khūb).fa} (${ezafeLink(ketab, khūb).fin}).`,
     },
     {
       id: 'ezafe-fill-khane-bozorg',
       type: 'fill',
-      prompt: 'Link خانه (khāne, "house") and بزرگ (bozorg, "big"): "the big house".',
-      accepted: [ezafeLink(khane, bozorg).fin],
+      prompt: 'Link خانه (khāneh, "house") and بزرگ (bozorg, "big"): "the big house".',
+      accepted: [ezafeLink(khane, bozorg).fin, ezafeLink(khane, bozorg).fa],
       explanation: `After silent ه the ezāfe is written as a hamze and pronounced -ye: ${ezafeLink(khane, bozorg).fa} (${ezafeLink(khane, bozorg).fin}).`,
     },
     {
       id: 'ezafe-mcq-shape',
       type: 'mcq',
       prompt: 'Which word, placed right before another, forces the ezāfe to be written as a visible ی?',
-      choices: ['کتاب (ketāb)', 'دانشجو (dāneshju)', 'بزرگ (bozorg)', 'خوب (khūb)'],
+      choices: ['کتاب (ketāb)', 'دانشجو (dāneshjū)', 'بزرگ (bozorg)', 'خوب (khūb)'],
       correctIndex: 1,
       explanation: 'دانشجو ends in و (a vowel letter), so the ezāfe surfaces as a written ی: دانشجوی خوب.',
     },
@@ -77,14 +78,14 @@ export default {
       prompt: 'How is "Ali\'s book" ordered in Persian?',
       choices: ['Ali-e book', 'book-e Ali', 'book Ali-e', 'e-book Ali'],
       correctIndex: 1,
-      explanation: 'Ezāfe phrases are always head-first: the possessed noun comes first, then -e, then the possessor: کتاب علی (ketāb-e ali).',
+      explanation: 'Ezāfe phrases are always head-first: the possessed noun comes first, then -e, then the possessor: کتاب علی (ketāb-e alī).',
     },
     {
       id: 'ezafe-fill-chain',
       type: 'fill',
       prompt: 'Say "the door of the big house" (در + خانه + بزرگ, chaining two ezāfes).',
-      accepted: ['dar-e khāne-ye bozorg'],
-      explanation: 'Each link adds its own -e/-ye in sequence: در + خانهٔ + بزرگ → در خانهٔ بزرگ (dar-e khāne-ye bozorg).',
+      accepted: ['dar-e khāneh-ye bozorg', 'در خانهٔ بزرگ', 'در خانه‌ی بزرگ', 'در خانه بزرگ'],
+      explanation: 'Each link adds its own -e/-ye in sequence: در + خانهٔ + بزرگ → در خانهٔ بزرگ (dar-e khāneh-ye bozorg).',
     },
     {
       id: 'ezafe-mcq-unwritten',

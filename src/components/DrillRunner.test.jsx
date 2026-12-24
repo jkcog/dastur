@@ -12,25 +12,25 @@ describe('DrillRunner', () => {
     const onResult = vi.fn();
     render(<DrillRunner drills={drills} onResult={onResult} />);
 
-    expect(screen.getByText('Drill 1 / 2')).toBeInTheDocument();
+    expect(screen.getByText('1 of 2')).toBeInTheDocument();
     fireEvent.click(screen.getByText('a'));
     fireEvent.click(screen.getByText('Check'));
     expect(onResult).toHaveBeenCalledWith(true);
 
-    fireEvent.click(screen.getByText('Next →'));
-    expect(screen.getByText('Drill 2 / 2')).toBeInTheDocument();
+    fireEvent.click(screen.getByText('Next'));
+    expect(screen.getByText('2 of 2')).toBeInTheDocument();
 
-    fireEvent.change(screen.getByPlaceholderText(/romanization/i), { target: { value: 'wrong' } });
+    fireEvent.change(screen.getByPlaceholderText(/Latin or Persian/i), { target: { value: 'wrong' } });
     fireEvent.click(screen.getByText('Check'));
     expect(onResult).toHaveBeenCalledWith(false);
     expect(onResult).toHaveBeenCalledTimes(2);
 
-    fireEvent.click(screen.getByText('Finish →'));
-    expect(screen.getByText(/Session complete: 1 \/ 2 correct\./)).toBeInTheDocument();
+    fireEvent.click(screen.getByText('Finish'));
+    expect(screen.getByText(/1 of 2 right\./)).toBeInTheDocument();
   });
 
   it('hides the Next button until the current drill has been answered', () => {
     render(<DrillRunner drills={drills} onResult={vi.fn()} />);
-    expect(screen.queryByText(/Next →/)).not.toBeInTheDocument();
+    expect(screen.queryByText('Next')).not.toBeInTheDocument();
   });
 });

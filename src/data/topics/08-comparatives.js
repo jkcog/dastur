@@ -2,23 +2,23 @@ import { comparativeForm } from '../../lib/grammar';
 
 const bozorg = { fa: 'بزرگ', fin: 'bozorg' };
 const khūb = { fa: 'خوب', fin: 'khūb' };
-const sari = { fa: 'سریع', fin: 'sari' };
+const sari = { fa: 'سریع', fin: "sarī'" };
 
 export default {
   id: 'comparatives',
   order: 8,
-  title: 'Comparatives & Superlatives',
+  title: 'Comparing things',
   titleFa: 'صفت تفضیلی و عالی',
-  summary: 'The regular -tar (comparative) and -tarin (superlative) suffixes, plus a few suppletive irregulars.',
+  summary: 'Bigger, biggest, better and best.',
   sections: [
     {
-      heading: 'Regular: -tar / -tarin',
+      heading: 'Regular: -tar / -tarīn',
       paragraphs: [
-        'Comparative ("bigger") and superlative ("biggest") are both formed by a suffix directly on the adjective, fused to the stem rather than joined with a ZWNJ: بزرگ‌تر (bozorg-tar, "bigger"), بزرگ‌ترین (bozorg-tarin, "biggest").',
-        'The superlative, unlike English, precedes the noun it modifies rather than following it, and still takes the ezāfe when used attributively: بزرگ‌ترین شهر (bozorg-tarin shahr, "the biggest city") - the superlative itself needs no extra marking, it is simply placed before the noun.',
+        'Comparative ("bigger") and superlative ("biggest") are both formed by a suffix on the end of the adjective. Modern spelling keeps the two parts slightly apart: بزرگ‌تر (bozorg-tar, "bigger"), بزرگ‌ترین (bozorg-tarīn, "biggest").',
+        'Most Persian adjectives follow their noun and need the ezāfe: شهر بزرگ (shahr-e bozorg, "the big city"). The superlative breaks that rule. It goes before the noun, as in English, with no ezāfe: بزرگ‌ترین شهر (bozorg-tarīn shahr, "the biggest city").',
       ],
       examples: [
-        { fa: `${comparativeForm(bozorg, 'tar').fa} از این`, fin: `${comparativeForm(bozorg, 'tar').fin} az in`, en: 'bigger than this' },
+        { fa: `${comparativeForm(bozorg, 'tar').fa} از این`, fin: `${comparativeForm(bozorg, 'tar').fin} az īn`, en: 'bigger than this' },
         { fa: `${comparativeForm(bozorg, 'tarin').fa} شهر`, fin: `${comparativeForm(bozorg, 'tarin').fin} shahr`, en: 'the biggest city' },
       ],
     },
@@ -30,7 +30,7 @@ export default {
     {
       heading: 'A few suppletive irregulars',
       paragraphs: [
-        'A short list of common adjectives do not take the regular suffix predictably from their everyday form - most famously خوب ("good"), whose comparative/superlative بهتر/بهترین (behtar/behtarin, "better/best") comes from a separate root, the same way English "good" → "better" is not "gooder".',
+        'A short list of common adjectives do not take the regular suffix predictably from their everyday form - most famously خوب ("good"), whose comparative/superlative بهتر/بهترین (behtar/behtarīn, "better/best") comes from a separate root, the same way English "good" → "better" is not "gooder".',
       ],
       examples: [
         { fa: comparativeForm(khūb, 'tar').fa, fin: comparativeForm(khūb, 'tar').fin, en: 'better' },
@@ -43,14 +43,14 @@ export default {
       id: 'comparatives-fill-bozorg-tar',
       type: 'fill',
       prompt: 'Make بزرگ (bozorg, "big") comparative.',
-      accepted: [comparativeForm(bozorg, 'tar').fin],
+      accepted: [comparativeForm(bozorg, 'tar').fin, comparativeForm(bozorg, 'tar').fa],
       explanation: `Regular suffix: ${comparativeForm(bozorg, 'tar').fa} (${comparativeForm(bozorg, 'tar').fin}).`,
     },
     {
       id: 'comparatives-fill-sari-tarin',
       type: 'fill',
-      prompt: 'Make سریع (sari, "fast") superlative.',
-      accepted: [comparativeForm(sari, 'tarin').fin],
+      prompt: 'Make سریع (sarī\', "fast") superlative.',
+      accepted: [comparativeForm(sari, 'tarin').fin, comparativeForm(sari, 'tarin').fa],
       explanation: `Regular suffix: ${comparativeForm(sari, 'tarin').fa} (${comparativeForm(sari, 'tarin').fin}).`,
     },
     {
@@ -73,9 +73,9 @@ export default {
       id: 'comparatives-mcq-order',
       type: 'mcq',
       prompt: 'Where does the superlative go relative to its noun?',
-      choices: ['after, like English', 'before, with no extra marking needed', 'before, but only with ezāfe reversed', 'either order, freely'],
+      choices: ['after it, like other adjectives', 'before it, with no ezāfe', 'before it, joined by the ezāfe', 'on either side'],
       correctIndex: 1,
-      explanation: 'بزرگ‌ترین شهر ("the biggest city") puts the superlative first, unlike English.',
+      explanation: 'بزرگ‌ترین شهر ("the biggest city") puts the superlative first. Other adjectives come after the noun: شهر بزرگ.',
     },
   ],
 };

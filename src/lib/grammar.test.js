@@ -4,7 +4,7 @@ import { comparativeForm, ezafeLink, ezafeSuffix, pluralize, possessiveForm } fr
 describe('pluralize', () => {
   it('appends ZWNJ + hā regardless of the final letter', () => {
     expect(pluralize({ fa: 'کتاب', fin: 'ketāb' })).toEqual({ fa: 'کتاب‌ها', fin: 'ketāb-hā' });
-    expect(pluralize({ fa: 'خانه', fin: 'khāne' })).toEqual({ fa: 'خانه‌ها', fin: 'khāne-hā' });
+    expect(pluralize({ fa: 'خانه', fin: 'khāneh' })).toEqual({ fa: 'خانه‌ها', fin: 'khāneh-hā' });
   });
 });
 
@@ -14,7 +14,11 @@ describe('ezafeSuffix', () => {
   });
 
   it('is a combining hamze over a final ه', () => {
-    expect(ezafeSuffix({ fa: 'خانه', fin: 'khāne' })).toEqual({ fa: 'ٔ', fin: '-ye' });
+    expect(ezafeSuffix({ fa: 'خانه', fin: 'khāneh' })).toEqual({ fa: 'ٔ', fin: '-ye' });
+  });
+
+  it('is said but not written after ی', () => {
+    expect(ezafeSuffix({ fa: 'صندلی', fin: 'sandalī' })).toEqual({ fa: '', fin: '-ye' });
   });
 
   it('is a written ی after ا/و', () => {
@@ -31,9 +35,9 @@ describe('ezafeLink', () => {
   });
 
   it('links a he-final noun with the hamze form', () => {
-    expect(ezafeLink({ fa: 'خانه', fin: 'khāne' }, { fa: 'بزرگ', fin: 'bozorg' })).toEqual({
+    expect(ezafeLink({ fa: 'خانه', fin: 'khāneh' }, { fa: 'بزرگ', fin: 'bozorg' })).toEqual({
       fa: 'خانهٔ بزرگ',
-      fin: 'khāne-ye bozorg',
+      fin: 'khāneh-ye bozorg',
     });
   });
 });
@@ -45,7 +49,12 @@ describe('possessiveForm', () => {
   });
 
   it('attaches after a ZWNJ when the noun ends in ه', () => {
-    expect(possessiveForm({ fa: 'خانه', fin: 'khāne' }, '1sg')).toEqual({ fa: 'خانه‌ام', fin: 'khāne-am' });
+    expect(possessiveForm({ fa: 'خانه', fin: 'khāneh' }, '1sg')).toEqual({ fa: 'خانه‌ام', fin: 'khāneh-am' });
+  });
+
+  it('drops the e of our, your and their after a silent ه', () => {
+    expect(possessiveForm({ fa: 'خانه', fin: 'khāneh' }, '1pl')).toEqual({ fa: 'خانه‌مان', fin: 'khāneh-mān' });
+    expect(possessiveForm({ fa: 'خانه', fin: 'khāneh' }, '3pl')).toEqual({ fa: 'خانه‌شان', fin: 'khāneh-shān' });
   });
 
   it('inserts a glide when the noun ends in ا/و', () => {
@@ -55,12 +64,12 @@ describe('possessiveForm', () => {
 
 describe('comparativeForm', () => {
   it('adds the regular -tar/-tarin suffix', () => {
-    expect(comparativeForm({ fa: 'بزرگ', fin: 'bozorg' }, 'tar')).toEqual({ fa: 'بزرگتر', fin: 'bozorg-tar' });
-    expect(comparativeForm({ fa: 'بزرگ', fin: 'bozorg' }, 'tarin')).toEqual({ fa: 'بزرگترین', fin: 'bozorg-tarin' });
+    expect(comparativeForm({ fa: 'بزرگ', fin: 'bozorg' }, 'tar')).toEqual({ fa: 'بزرگ‌تر', fin: 'bozorg-tar' });
+    expect(comparativeForm({ fa: 'بزرگ', fin: 'bozorg' }, 'tarin')).toEqual({ fa: 'بزرگ‌ترین', fin: 'bozorg-tarīn' });
   });
 
   it('uses the suppletive form for irregular adjectives', () => {
     expect(comparativeForm({ fa: 'خوب', fin: 'khūb' }, 'tar')).toEqual({ fa: 'بهتر', fin: 'behtar' });
-    expect(comparativeForm({ fa: 'خوب', fin: 'khūb' }, 'tarin')).toEqual({ fa: 'بهترین', fin: 'behtarin' });
+    expect(comparativeForm({ fa: 'خوب', fin: 'khūb' }, 'tarin')).toEqual({ fa: 'بهترین', fin: 'behtarīn' });
   });
 });

@@ -10,15 +10,15 @@ const khordanPresentNeg = generatePresentTable(khordan, { negative: true });
 export default {
   id: 'negation',
   order: 7,
-  title: 'Negation',
+  title: 'Saying no',
   titleFa: 'منفی کردن',
-  summary: 'The prefix na- (nemi- in the present), attached directly to the verb - never a separate word.',
+  summary: 'na- in front of the verb, or nemī- in the present.',
   sections: [
     {
       heading: 'One prefix, two shapes',
       paragraphs: [
-        'Persian negates a verb by prefixing it, not by adding a separate word like English "not". In the present tense, na- fuses with the mi- prefix into نمی‌ (nemi-), placed before the stem exactly where می‌ was: می‌روم ("I go") → نمی‌روم ("I don\'t go").',
-        'In the simple past (which has no mi- prefix to begin with), the same na- attaches directly to the past stem: رفتم ("I went") → نرفتم ("I didn\'t go").',
+        'Persian negates a verb by prefixing it, not by adding a separate word like English "not". In the present tense, na- fuses with the mī- prefix into نمی‌ (nemī-), placed before the stem exactly where می‌ was: می‌روم ("I go") → نمی‌روم ("I don\'t go").',
+        'In the simple past (which has no mī- prefix to begin with), the same na- attaches directly to the past stem: رفتم ("I went") → نرفتم ("I didn\'t go").',
       ],
       examples: [
         { fa: raftanPresentNeg[0].fa, fin: raftanPresentNeg[0].fin, en: "I don't go / am not going" },
@@ -28,7 +28,7 @@ export default {
     {
       heading: 'It carries through every person, and every other tense',
       paragraphs: [
-        'The same prefix negates every person of the paradigm, and the same logic extends to the future (نخواهم رفت, nakhāham raft, "I will not go" - na- lands on خواه-, not on the past stem) and the present perfect (نرفته‌ام, narafte-am, "I have not gone" - na- lands on the participle).',
+        'The same prefix negates every person of the paradigm, and the same logic extends to the future (نخواهم رفت, nakhāham raft, "I will not go" - na- lands on خواه-, not on the past stem) and the present perfect (نرفته‌ام, narafteh-am, "I have not gone" - na- lands on the participle).',
       ],
       examples: [
         { fa: khordanPresentNeg[2].fa, fin: khordanPresentNeg[2].fin, en: "he/she doesn't eat" },
@@ -40,24 +40,24 @@ export default {
     {
       id: 'negation-fill-present',
       type: 'fill',
-      prompt: 'Negate می‌روم (miravam, "I go").',
-      accepted: [raftanPresentNeg[0].fin],
-      explanation: `na- + mi- fuses to نمی‌ (nemi-): ${raftanPresentNeg[0].fa} (${raftanPresentNeg[0].fin}).`,
+      prompt: 'Negate می‌روم (mīravam, "I go").',
+      accepted: [raftanPresentNeg[0].fin, raftanPresentNeg[0].fa],
+      explanation: `na- + mī- fuses to نمی‌ (nemī-): ${raftanPresentNeg[0].fa} (${raftanPresentNeg[0].fin}).`,
     },
     {
       id: 'negation-fill-past',
       type: 'fill',
       prompt: 'Negate رفتم (raftam, "I went").',
-      accepted: [raftanPastNeg[0].fin],
-      explanation: `na- attaches directly, with no mi- involved: ${raftanPastNeg[0].fa} (${raftanPastNeg[0].fin}).`,
+      accepted: [raftanPastNeg[0].fin, raftanPastNeg[0].fa],
+      explanation: `na- attaches directly, with no mī- involved: ${raftanPastNeg[0].fa} (${raftanPastNeg[0].fin}).`,
     },
     {
       id: 'negation-mcq-present-shape',
       type: 'mcq',
       prompt: 'How is the present tense negated?',
-      choices: ['a separate word نه before the verb', 'نمی‌ (na- + mi- fused) before the stem', 'a suffix -na after the verb', 'the verb is left unchanged; only intonation shows it'],
+      choices: ['a separate word نه before the verb', 'نمی‌ (na- + mī- fused) before the stem', 'a suffix -na after the verb', 'the verb is left unchanged; only intonation shows it'],
       correctIndex: 1,
-      explanation: 'na- and mi- are both prefixes competing for the same slot, and formal Persian fuses them into one: نمی‌.',
+      explanation: 'na- and mī- are both prefixes competing for the same slot, and formal Persian fuses them into one: نمی‌.',
     },
     {
       id: 'negation-mcq-future',
